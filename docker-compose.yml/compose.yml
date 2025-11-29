@@ -1,0 +1,34 @@
+version: '3.8'
+services:
+db:
+image: postgres:15
+restart: always
+environment:
+POSTGRES_USER: agri
+POSTGRES_PASSWORD: agri_pass
+POSTGRES_DB: agri_db
+volumes:
+- db-data:/var/lib/postgresql/data
+ports:
+- "5432:5432"
+backend:
+build: ./backend
+volumes:
+- ./backend:/app
+- ./ml:/ml
+environment:
+DATABASE_URL: postgres://agri:agri_pass@db:5432/agri_db
+MODEL_DIR: /ml/models
+ports:
+- "8000:8000"
+depends_on:
+- db
+# optional: add a simple static server for the frontend
+frontend:
+image: nginx:stable-alpine
+volumes:
+- ./frontend:/usr/share/nginx/html:ro
+ports:
+- "3000:80"
+volumes:
+db-data:

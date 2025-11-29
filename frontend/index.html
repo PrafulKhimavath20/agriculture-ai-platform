@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agriculture AI System</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      animation: slideInDown 1s ease-out;
+    }
+
+    .header h1 {
+      color: white;
+      font-size: 3rem;
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      margin-bottom: 10px;
+      background: linear-gradient(45deg, #fff, #f0f8ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: rgba(255,255,255,0.9);
+      font-size: 1.2rem;
+      font-weight: 300;
+    }
+
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.3s ease;
+      animation: slideInUp 0.8s ease-out;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    .card-header i {
+      font-size: 2rem;
+      margin-right: 15px;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .card-header h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-container {
+      position: relative;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 15px 20px;
+      border: 2px solid #e1e5e9;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: rgba(255,255,255,0.9);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .form-group select:disabled {
+      background: rgba(240,240,240,0.9);
+      color: #999;
+      cursor: not-allowed;
+    }
+
+    .quick-questions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-btn {
+      background: rgba(102, 126, 234, 0.1);
+      border: 1px solid rgba(102, 126, 234, 0.3);
+      color: #667eea;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .quick-btn:hover {
+      background: rgba(102, 126, 234, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .input-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn:active {
+      transform: translateY(-1px);
+    }
+
+    .result-card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      animation: slideInUp 0.8s ease-out 0.3s both;
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .result-header i {
+      font-size: 1.5rem;
+      margin-right: 10px;
+      color: #28a745;
+    }
+
+    .result-content {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 20px;
+      border-left: 4px solid #667eea;
+      font-family: 'Courier New', monospace;
+      white-space: pre-wrap;
+      max-height: 300px;
+      overflow-y: auto;
+      transition: all 0.3s ease;
+    }
+
+    .result-content:empty::before {
+      content: 'Results will appear here...';
+      color: #999;
+      font-style: italic;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      color: #667eea;
+      margin: 20px 0;
+    }
+
+    .loading i {
+      animation: spin 1s linear infinite;
+      font-size: 2rem;
+    }
+
+    .floating-particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .particle:nth-child(1) { width: 10px; height: 10px; left: 10%; animation-delay: 0s; }
+    .particle:nth-child(2) { width: 15px; height: 15px; left: 20%; animation-delay: 1s; }
+    .particle:nth-child(3) { width: 8px; height: 8px; left: 30%; animation-delay: 2s; }
+    .particle:nth-child(4) { width: 12px; height: 12px; left: 40%; animation-delay: 3s; }
+    .particle:nth-child(5) { width: 6px; height: 6px; left: 50%; animation-delay: 4s; }
+    .particle:nth-child(6) { width: 14px; height: 14px; left: 60%; animation-delay: 5s; }
+    .particle:nth-child(7) { width: 9px; height: 9px; left: 70%; animation-delay: 0.5s; }
+    .particle:nth-child(8) { width: 11px; height: 11px; left: 80%; animation-delay: 1.5s; }
+    .particle:nth-child(9) { width: 7px; height: 7px; left: 90%; animation-delay: 2.5s; }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+        opacity: 0.1;
+      }
+      50% {
+        transform: translateY(-100px) rotate(180deg);
+        opacity: 0.3;
+      }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .pulse {
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @media (max-width: 768px) {
+      .cards-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .header h1 {
+        font-size: 2rem;
+      }
+      
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="floating-particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <h1 data-en="🌍 Global Agriculture AI Platform" data-hi="🌍 वैश्विक कृषि एआई प्लेटफॉर्म" data-te="🌍 గ్లోబల్ వ్యవసాయ AI ప్లాట్‌ఫారమ్" data-ta="🌍 உலகளாவிய விவசாய AI தளம்" data-bn="🌍 গ্লোবাল কৃষি AI প্ল্যাটফর্ম" data-gu="🌍 ગ્લોબલ કૃષિ AI પ્લેટફોર્મ" data-mr="🌍 ग्लोबल शेती AI प्लॅटफॉर्म" data-kn="🌍 ಗ್ಲೋಬಲ್ ಕೃಷಿ AI ಪ್ಲಾಟ್‌ಫಾರ್ಮ್" data-ml="🌍 ഗ്ലോബൽ കൃഷി AI പ്ലാറ്റ്ഫോം" data-pa="🌍 ਗਲੋਬਲ ਖੇਤੀ AI ਪਲੇਟਫਾਰਮ" data-or="🌍 ଗ୍ଲୋବାଲ କୃଷି AI ପ୍ଲାଟଫର୍ମ" data-as="🌍 গ্লোবেল কৃষি AI প্লেটফৰ্ম">🌍 Global Agriculture AI Platform</h1>
+      <p class="subtitle" data-en="International Smart Farming Solutions with Multi-Regional Support" data-hi="बहु-क्षेत्रीय समर्थन के साथ अंतर्राष्ट्रीय स्मार्ट कृषि समाधान" data-te="మల్టి-రీజనల్ సపోర్ట్‌తో అంతర్జాతీయ స్మార్ట్ ఫార్మింగ్ సొల్యూషన్స్" data-ta="பல-பிராந்திய ஆதரவுடன் சர்வதேச ஸ்மார்ட் விவசாய தீர்வுகள்" data-bn="বহু-আঞ্চলিক সহায়তা সহ আন্তর্জাতিক স্মার্ট কৃষি সমাধান" data-gu="મલ્ટિ-રીજનલ સપોર્ટ સાથે આંતરરાષ્ટ્રીય સ્માર્ટ ફાર્મિંગ સોલ્યુશન્સ" data-mr="बहु-प्रादेशिक समर्थनासह आंतरराष्ट्रीय स्मार्ट शेती उपाय" data-kn="ಮಲ್ಟಿ-ರೀಜನಲ್ ಸಪೋರ್ಟ್‌ನೊಂದಿಗೆ ಅಂತರರಾಷ್ಟ್ರೀಯ ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮಿಂಗ್ ಸೊಲ್ಯೂಷನ್ಸ್" data-ml="മൾട്ടി-റീജനൽ സപ്പോർട്ടോടെ അന്താരാഷ്ട്ര സ്മാർട്ട് ഫാർമിംഗ് സൊല്യൂഷനുകൾ" data-pa="ਮਲਟੀ-ਰੀਜਨਲ ਸਪੋਰਟ ਨਾਲ ਅੰਤਰਰਾਸ਼ਟਰੀ ਸਮਾਰਟ ਫਾਰਮਿੰਗ ਹੱਲ" data-or="ମଲ୍ଟି-ରୀଜନାଲ ସପୋର୍ଟ ସହିତ ଆନ୍ତର୍ଜାତିକ ସ୍ମାର୍ଟ ଫାର୍ମିଂ ସମାଧାନ" data-as="মাল্টি-ৰিজিঅ'নেল সাপোৰ্টৰ সৈতে আন্তৰ্জাতিক স্মাৰ্ট ফাৰ্মিং সমাধান">International Smart Farming Solutions with Multi-Regional Support</p>
+    </div>
+
+    <div class="cards-container">
+      <!-- Language Selection Card -->
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-language"></i>
+          <h2 data-en="Select Your Language" data-hi="अपनी भाषा चुनें" data-te="మీ భాషను ఎంచుకోండి" data-ta="உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்" data-bn="আপনার ভাষা নির্বাচন করুন" data-gu="તમારી ભાષા પસંદ કરો" data-mr="तुमची भाषा निवडा" data-kn="ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ" data-ml="നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക" data-pa="ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ" data-or="ଆପଣଙ୍କ ଭାଷା ବାଛନ୍ତୁ" data-as="আপোনাৰ ভাষা বাছক">Select Your Language</h2>
+        </div>
+        
+        <div class="form-group">
+          <label data-en="Select State/Region" data-hi="राज्य/क्षेत्र चुनें" data-te="రాష్ట్రం/ప్రాంతం ఎంచుకోండి" data-ta="மாநிலம்/பகுதியைத் தேர்ந்தெடுக்கவும்" data-bn="রাজ্য/অঞ্চল নির্বাচন করুন" data-gu="રાજ્য/પ્રદેશ પસંદ કરો" data-mr="राज्य/प्रदेश निवडा" data-kn="ರಾಜ್ಯ/ಪ್ರದೇಶವನ್ನು ಆಯ್ಕೆಮಾಡಿ" data-ml="സംസ്ഥാനം/പ്രദേശം തിരഞ്ഞെടുക്കുക" data-pa="ਰਾਜ/ਖੇਤਰ ਚੁਣੋ" data-or="ରାଜ୍ୟ/ଅଞ୍ଚଳ ବାଛନ୍ତୁ" data-as="ৰাজ্য/অঞ্চল বাছক">Select State/Region</label>
+          <div class="input-container">
+            <select id="stateSelect" onchange="updateLanguages()">
+              <option value="">Choose your location...</option>
+              <optgroup label="🇮🇳 India">
+                <option value="andhra-pradesh">Andhra Pradesh</option>
+                <option value="karnataka">Karnataka</option>
+                <option value="maharashtra">Maharashtra</option>
+                <option value="punjab">Punjab</option>
+                <option value="tamil-nadu">Tamil Nadu</option>
+                <option value="uttar-pradesh">Uttar Pradesh</option>
+              </optgroup>
+              <optgroup label="🇺🇸 United States">
+                <option value="california">California</option>
+                <option value="texas">Texas</option>
+                <option value="iowa">Iowa</option>
+                <option value="nebraska">Nebraska</option>
+              </optgroup>
+              <optgroup label="🇧🇷 Brazil">
+                <option value="sao-paulo">São Paulo</option>
+                <option value="mato-grosso">Mato Grosso</option>
+              </optgroup>
+              <optgroup label="🇨🇳 China">
+                <option value="shandong">Shandong</option>
+                <option value="henan">Henan</option>
+              </optgroup>
+              <optgroup label="🇦🇺 Australia">
+                <option value="new-south-wales">New South Wales</option>
+                <option value="victoria">Victoria</option>
+              </optgroup>
+              <optgroup label="🇦🇷 Argentina">
+                <option value="buenos-aires">Buenos Aires</option>
+                <option value="cordoba">Córdoba</option>
+              </optgroup>
+            </select>
+            <i class="fas fa-map-marker-alt input-icon"></i>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Select Language</label>
+          <div class="input-container">
+            <select id="languageSelect" disabled>
+              <option value="">First select your state...</option>
+            </select>
+            <i class="fas fa-globe input-icon"></i>
+          </div>
+        </div>
+
+        <button class="btn" onclick="setLanguage()">
+          <i class="fas fa-check"></i> Set Language
+        </button>
+        
+        <div id="languageStatus" class="result-content" style="margin-top: 15px; min-height: 40px;"></div>
+      </div>
+
+      <!-- Sensor Prediction Card -->
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-thermometer-half"></i>
+          <h2 data-en="Sensor Data Analysis" data-hi="सेंसर डेटा विश्लेषण" data-te="సెన్సార్ డేటా విశ్లేషణ" data-ta="சென்சார் தரவு பகுப்பாய்வு" data-bn="সেন্সর ডেটা বিশ্লেষণ" data-gu="સેન્સર ડેટા વિશ્લેષણ" data-mr="सेन्सर डेटा विश्लेषण" data-kn="ಸಂವೇದಕ ಡೇಟಾ ವಿಶ್ಲೇಷಣೆ" data-ml="സെൻസർ ഡാറ്റ വിശകലനം" data-pa="ਸੈਂਸਰ ਡੇਟਾ ਵਿਸ਼ਲੇਸ਼ਣ" data-or="ସେନ୍ସର ଡାଟା ବିଶ୍ଳେଷଣ" data-as="চেন্সৰ তথ্য বিশ্লেষণ">Sensor Data Analysis</h2>
+        </div>
+        
+        <div class="form-group">
+          <label>Temperature (°C)</label>
+          <div class="input-container">
+            <input type="number" id="temperature" placeholder="Enter temperature" min="-10" max="50" step="0.1" />
+            <i class="fas fa-temperature-high input-icon"></i>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Humidity (%)</label>
+          <div class="input-container">
+            <input type="number" id="humidity" placeholder="Enter humidity" min="0" max="100" step="0.1" />
+            <i class="fas fa-tint input-icon"></i>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Soil Moisture (%)</label>
+          <div class="input-container">
+            <input type="number" id="soil" placeholder="Enter soil moisture" min="0" max="100" step="0.1" />
+            <i class="fas fa-seedling input-icon"></i>
+          </div>
+        </div>
+
+        <button class="btn" id="predictBtn">
+          <i class="fas fa-brain"></i> Get AI Prediction
+        </button>
+        
+        <div class="loading" id="sensorLoading">
+          <i class="fas fa-spinner"></i>
+          <p>Analyzing sensor data...</p>
+        </div>
+      </div>
+
+      <!-- Results Card -->
+      <div class="result-card">
+        <div class="result-header">
+          <i class="fas fa-chart-line"></i>
+          <h3>Prediction Results</h3>
+        </div>
+        <div id="output" class="result-content"></div>
+      </div>
+
+      <!-- Weather & Crop Recommendation Card -->
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-cloud-sun"></i>
+          <h2 data-en="Weather & Crop Recommendations" data-hi="मौसम और फसल सुझाव" data-te="వాతావరణం మరియు పంట సిఫార్సులు" data-ta="வானிலை மற்றும் பயிர் பரிந்துரைகள்" data-bn="আবহাওয়া ও ফসল সুপারিশ" data-gu="હવામાન અને પાક ભલામણો" data-mr="हवामान आणि पीक शिफारसी" data-kn="ಹವಾಮಾನ ಮತ್ತು ಬೆಳೆ ಶಿಫಾರಸುಗಳು" data-ml="കാലാവസ്ഥയും വിള ശുപാർശകളും" data-pa="ਮੌਸਮ ਅਤੇ ਫਸਲ ਸਿਫਾਰਸ਼ਾਂ" data-or="ପାଣିପାଗ ଏବଂ ଫସଲ ସୁପାରିଶ" data-as="বতৰ আৰু শস্যৰ পৰামৰ্শ">Weather & Crop Recommendations</h2>
+        </div>
+        
+        <div class="form-group">
+          <label data-en="Select Crop Type" data-hi="फसल का प्रकार चुनें" data-te="పంట రకాన్ని ఎంచుకోండి" data-ta="பயிர் வகையைத் தேர்ந்தெடுக்கவும்" data-bn="ফসলের ধরন নির্বাচন করুন" data-gu="પાકનો પ્રકાર પસંદ કરો" data-mr="पिकाचा प्रकार निवडा" data-kn="ಬೆಳೆಯ ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ" data-ml="വിള തരം തിരഞ്ഞെടുക്കുക" data-pa="ਫਸਲ ਦੀ ਕਿਸਮ ਚੁਣੋ" data-or="ଫସଲ ପ୍ରକାର ବାଛନ୍ତୁ" data-as="শস্যৰ প্ৰকাৰ বাছক">Select Crop Type</label>
+          <div class="input-container">
+            <select id="cropSelect">
+              <option value="">Choose crop...</option>
+              <optgroup label="🌾 Cereals">
+                <option value="rice">Rice</option>
+                <option value="wheat">Wheat</option>
+                <option value="maize">Maize/Corn</option>
+                <option value="barley">Barley</option>
+              </optgroup>
+              <optgroup label="🌱 Cash Crops">
+                <option value="cotton">Cotton</option>
+                <option value="sugarcane">Sugarcane</option>
+                <option value="soybean">Soybean</option>
+                <option value="canola">Canola</option>
+              </optgroup>
+              <optgroup label="🥔 Vegetables">
+                <option value="tomato">Tomato</option>
+                <option value="potato">Potato</option>
+              </optgroup>
+            </select>
+            <i class="fas fa-seedling input-icon"></i>
+          </div>
+        </div>
+
+        <button class="btn" onclick="getCropRecommendations()">
+          <i class="fas fa-leaf"></i> Get Recommendations
+        </button>
+        
+        <div class="loading" id="cropLoading">
+          <i class="fas fa-spinner"></i>
+          <p>Analyzing crop data...</p>
+        </div>
+        
+        <div id="cropResult" class="result-content" style="margin-top: 20px;"></div>
+      </div>
+
+      <!-- Market Prices Card -->
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-chart-bar"></i>
+          <h2 data-en="Live Market Prices" data-hi="लाइव मार्केट भाव" data-te="లైవ్ మార్కెట్ విలువలు" data-ta="நேரடி சந்தை விலைகள்" data-bn="লাইভ মার্কেট দাম" data-gu="લાઇવ માર્કેટ ભાવ" data-mr="लाइव्ह मार्केट भाव" data-kn="ಲೈವ್ ಮಾರ್ಕೆಟ್ ಬೆಲೆಗಳು" data-ml="ലൈവ് മാർക്കറ്റ് വിലകള്‍" data-pa="ਲਾਈਵ ਮਾਰਕੀਟ ਰੇਟ" data-or="ଲାଇଭ ମାର୍କେଟ ଭାବ" data-as="লাইভ মাৰ্কেট দাম">Live Market Prices</h2>
+        </div>
+        
+        <button class="btn" onclick="getMarketPrices()">
+          <i class="fas fa-sync-alt"></i> Refresh Prices
+        </button>
+        
+        <div class="loading" id="marketLoading">
+          <i class="fas fa-spinner"></i>
+          <p>Fetching market data...</p>
+        </div>
+        
+        <div id="marketResult" class="result-content" style="margin-top: 20px;"></div>
+      </div>
+
+      <!-- AI Chat Card -->
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-robot"></i>
+          <h2 data-en="Agriculture AI Assistant" data-hi="कृषि AI सहायक" data-te="వ్యవసాయ AI సహాయకుడు" data-ta="விவசாய AI உதவியாளர்" data-bn="কৃষি AI সহায়ক" data-gu="કૃષિ AI સહાયક" data-mr="शेती AI सहाय्यक" data-kn="ಕೃಷಿ AI ಸಹಾಯಕ" data-ml="കൃഷി AI സഹായി" data-pa="ਖੇਤੀ AI ਸਹਾਇਕ" data-or="କୃଷି AI ସହାୟକ" data-as="কৃষি AI সহায়ক">Agriculture AI Assistant</h2>
+        </div>
+        
+        <div class="form-group">
+          <label>Ask Agriculture AI</label>
+          <div class="input-container">
+            <input id="prompt" placeholder="Ask about crops, weather, farming techniques..." />
+            <i class="fas fa-comment input-icon"></i>
+          </div>
+        </div>
+
+        <div class="quick-questions" style="margin-bottom: 15px;">
+          <button class="quick-btn" onclick="askQuickQuestion('How to improve soil health?')">🌱 Soil Health</button>
+          <button class="quick-btn" onclick="askQuickQuestion('Best irrigation methods?')">💧 Irrigation</button>
+          <button class="quick-btn" onclick="askQuickQuestion('Organic pest control methods?')">🐛 Pest Control</button>
+          <button class="quick-btn" onclick="askQuickQuestion('Crop rotation benefits?')">🔄 Crop Rotation</button>
+        </div>
+
+        <button class="btn" onclick="askGemini()">
+          <i class="fas fa-paper-plane"></i> Ask AI
+        </button>
+        
+        <div class="loading" id="aiLoading">
+          <i class="fas fa-spinner"></i>
+          <p>AI is thinking...</p>
+        </div>
+        
+        <div id="result" class="result-content" style="margin-top: 20px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+  

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Agriculture AI Platform - Auto Start</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-align: center;
+      padding: 50px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.1);
+      padding: 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+    }
+    h1 { font-size: 2.5rem; margin-bottom: 20px; }
+    .status { font-size: 1.2rem; margin: 20px 0; }
+    .loading { animation: spin 1s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .btn {
+      background: linear-gradient(45deg, #28a745, #20c997);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      margin: 10px;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌍 Global Agriculture AI Platform</h1>
+    <div id="status" class="status">
+      <i class="loading">⏳</i> Starting backend server...
+    </div>
+    <div id="actions" style="display: none;">
+      <a href="index.html" class="btn">🚀 Launch Platform</a>
+      <a href="http://localhost:8000/docs" class="btn">📋 API Docs</a>
+    </div>
+  </div>
+
+  <script>
+    // Auto-start backend and check connection
+    async function startSystem() {
+      const statusDiv = document.getElementById('status');
+      const actionsDiv = document.getElementById('actions');
+      
+      try {
+        // Try to start backend via batch file
+        statusDiv.innerHTML = '<i class="loading">⏳</i> Starting backend server...';
+        
+        // Check if backend is running
+        let attempts = 0;
+        const maxAttempts = 30;
+        
+        const checkBackend = async () => {
+          try {
+            const response = await fetch('http://localhost:8000/', { mode: 'no-cors' });
+            statusDiv.innerHTML = '✅ Backend connected! System ready.';
+            actionsDiv.style.display = 'block';
+            
+            // Auto-redirect to main platform after 2 seconds
+            setTimeout(() => {
+              window.location.href = 'index.html';
+            }, 2000);
+            
+          } catch (error) {
+            attempts++;
+            if (attempts < maxAttempts) {
+              statusDiv.innerHTML = `<i class="loading">⏳</i> Connecting to backend... (${attempts}/${maxAttempts})`;
+              setTimeout(checkBackend, 1000);
+            } else {
+              statusDiv.innerHTML = '⚠️ Backend not detected. Please start manually:<br><code>python start_server.py</code>';
+              actionsDiv.style.display = 'block';
+            }
+          }
+        };
+        
+        // Start checking after 2 seconds
+        setTimeout(checkBackend, 2000);
+        
+      } catch (error) {
+        statusDiv.innerHTML = '❌ Error starting system. Please start manually.';
+        actionsDiv.style.display = 'block';
+      }
+    }
+    
+    // Start system on page load
+    window.onload = startSystem;
+  </script>
+</body>
+</html>
